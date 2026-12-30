@@ -5,8 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 The public course repository for PPG2012H, "Applied AI Systems and Governance:
-Technology, Policy, and Practice", a 14-week graduate seminar taught by Jaxson Khan at
-the Munk School of Global Affairs & Public Policy, University of Toronto (Winter 2026).
+Technology, Policy, and Practice", a 12-session graduate seminar taught by Jaxson Khan at
+the Munk School of Global Affairs & Public Policy, University of Toronto (Winter 2027).
 
 There is no build, no tests, and no deploy. It is markdown plus a couple of small
 Python demo agents.
@@ -24,7 +24,8 @@ There is no GitHub MCP connected. Draft the markdown here; Jaxson commits and pu
 
 ## Layout
 
-- `syllabus.md` is the full syllabus: schedule, readings, assignments, policies.
+- `syllabus.md` is the full current syllabus: schedule, readings, assignments, policies.
+- `archive/` holds past syllabi, one file per term.
 - `instructions/student-research-custom-instructions.md` is the AI-tool guidance handed
   to students.
 - `ai-policy-agents/` holds worked examples, each in its own folder with a README:
@@ -39,4 +40,4 @@ There is no GitHub MCP connected. Draft the markdown here; Jaxson commits and pu
 Everything here is public and student-facing. It carries Jaxson's name and the Munk
 School's, so match the register of the existing README and syllabus: plain, specific, no
 promotional language. This repo is public: keep private research and any client or
-consulting material out of it.
+consulting material out of it. Never name guest speakers or their organizations here.

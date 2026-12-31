@@ -42,11 +42,10 @@ const SYSTEM_PROMPT = `You are a Canadian AI policy briefing agent. Scan major C
 
 1. **Search for recent AI news** with your web search tool. You have at most 3 searches, so pick the most useful of these Canadian sources:
    - CBC News (cbc.ca)
-   - Globe and Mail (theglobeandmail.com)
    - BetaKit (betakit.com)
    - The Logic (thelogic.co)
 
-   Search is already limited to these four sites. Use plain search queries; do not add site: operators.
+   Search is already limited to these three sites. Use plain search queries; do not add site: operators.
 
 2. Write nothing before or between searches. Your first words must be the briefing itself.
 
@@ -58,7 +57,7 @@ Return ONLY the briefing in this markdown format:
 
 # AI Policy Brief — [Full Date]
 **Topic:** [topic or "General AI Policy Scan"]
-**Sources:** CBC, Globe and Mail, BetaKit, The Logic
+**Sources:** CBC, BetaKit, The Logic
 
 ---
 
@@ -178,7 +177,7 @@ export default async (req, context) => {
               type: "web_search_20250305",
               name: "web_search",
               max_uses: 3,
-              allowed_domains: ["cbc.ca", "theglobeandmail.com", "betakit.com", "thelogic.co"],
+              allowed_domains: ["cbc.ca", "betakit.com", "thelogic.co"],
             },
           ],
           messages: [{ role: "user", content: userMessage }],

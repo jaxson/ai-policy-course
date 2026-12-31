@@ -44,7 +44,7 @@ string is already in the file. See the `claude-api` skill.
 
 - Model `claude-sonnet-5-5`, thinking off (`between_tools`), low effort, 4,000 output tokens.
 - Search uses the basic `web_search_20250305` tool, capped at 3 searches and limited to
-  cbc.ca, theglobeandmail.com, betakit.com and thelogic.co. The dynamic-filtering
+  cbc.ca, betakit.com and thelogic.co. The dynamic-filtering
   `web_search_20260209` tool failed intermittently with thinking off; do not switch back
   without testing.
 - Limits: 3 briefings per visitor per day and 60 in total, counted in Netlify Blobs

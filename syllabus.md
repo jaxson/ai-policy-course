@@ -168,7 +168,7 @@ Throughout the term, you'll work individually and in small groups and are encour
 **Activity:** Guest lecture.
 
 **Recommended Material:**
-- [*God and Golem*](https://monoskop.org/images/1/1f/Wiener_Norbert_God_and_Golem_A_Comment_on_Certain_Points_where_Cybernetics_Impinges_on_Religion.pdf) (required — est. 90 min reading time)
+- [*God and Golem*](https://archive.org/details/wiener-god-and-golem) (required — est. 90 min reading time)
 - [AI at RBC](https://www.rbc.com/our-impact/technology/artificial-intelligence.html)
 - [Balancing People, Processes, and Artificial Intelligence](https://mlarteka.com/podcast/balancing-people-processes-and-artificial-intelligence) (Behind the Growth podcast)
 

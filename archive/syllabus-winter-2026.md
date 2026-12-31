@@ -117,7 +117,7 @@ Geopolitics of compute. Data quality & public-sector governance roles. Cloud inf
 Large-scale transformation with digital tools and AI agents. Organizational change and implementation examples.
 
 **Recommended Material:**
-- [*God and Golem*](https://monoskop.org/images/1/1f/Wiener_Norbert_God_and_Golem_A_Comment_on_Certain_Points_where_Cybernetics_Impinges_on_Religion.pdf) (required — est. 90 min reading time)
+- [*God and Golem*](https://archive.org/details/wiener-god-and-golem) (required — est. 90 min reading time)
 - [AI at RBC](https://www.rbc.com/our-impact/technology/artificial-intelligence.html)
 
 ---

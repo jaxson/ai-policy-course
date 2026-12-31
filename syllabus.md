@@ -394,7 +394,7 @@ If you have significant medical or other extenuating personal circumstances, ple
 
 ## University of Toronto Munk School Policies
 
-> *Note: The instructor's personal comments are italicized at the top of relevant sections.*
+> *Note: The instructor's personal comments are in bold italics, in highlighted boxes, at the top of relevant sections.*
 
 ### Course Drop Deadlines
 
@@ -410,7 +410,8 @@ Students are expected to attend every class. Those who miss more than one-sixth 
 
 ### Accessibility Services
 
-*I highly encourage you to pursue official accessibility requests if needed through the services below. That being said, you are welcome to simultaneously disclose to me any conditions or circumstances that you would like me to be aware of via email or in-person communication. I have previously worked with communities of people with disabilities and will strive to provide as accessible an educational experience as possible.*
+> [!NOTE]
+> ***I highly encourage you to pursue official accessibility requests if needed through the services below. That being said, you are welcome to simultaneously disclose to me any conditions or circumstances that you would like me to be aware of via email or in-person communication. I have previously worked with communities of people with disabilities and will strive to provide as accessible an educational experience as possible.***
 
 Academic accommodations and resources are available should you experience disability-related barriers that prohibit the demonstration of the knowledge and skills required to complete your academic program. These accommodations and resources are designed to provide equitable opportunities for students with disabilities to achieve their academic goals.
 
@@ -424,11 +425,12 @@ Information about registering with Accessibility Services is available on the [w
 
 ### Missed Academic Work
 
-*If you have an illness, please take care of yourself and get some rest / go to the doctor / and make use of my 3-day window provided above for assignments. You do not need to notify me.*
-
-*For illnesses lasting beyond 3 days, please follow the official UofT Policy below.*
-
-*If you have non-medical issues preventing you from completing work, feel free to email me or contact the Accessibility Services Offices below.*
+> [!NOTE]
+> ***If you have an illness, please take care of yourself and get some rest / go to the doctor / and make use of my 3-day window provided above for assignments. You do not need to notify me.***
+>
+> ***For illnesses lasting beyond 3 days, please follow the official UofT Policy below.***
+>
+> ***If you have non-medical issues preventing you from completing work, feel free to email me or contact the Accessibility Services Offices below.***
 
 Students who miss academic work because of an illness may be required to submit a [Verification of Illness or Injury (VOI) Form](https://www.registrar.utoronto.ca/records-academics/verification-of-illness-or-injury/). A copy of the form must be sent to the instructor and the MPP Program Officer (p.jory@utoronto.ca).
 
@@ -498,13 +500,14 @@ Please read the University's [Student Code of Conduct](https://governingcouncil.
 
 ### Generative AI Policy
 
-*Official UofT policy is below — however, I encourage you to use AI regularly and frequently to advance your research and work. My own process is usually to outline manually, use AI to flesh it out, then edit and iterate — but the final steps and verification should always be human-led.*
-
-*The most important part is to verify every one of your sources (as AI sometimes makes them up) and ensure that you are not using AI to copy and paste / plagiarize the work of others.*
-
-*If your work reads as very obviously, comprehensively written by AI, I will factor that into grading and may follow up with you for an in-person interview to ask you more about your understanding of the assignment.*
-
-*Remember, the point of the course is to learn — you won't get the same chance in the workplace.*
+> [!NOTE]
+> ***Official UofT policy is below — however, I encourage you to use AI regularly and frequently to advance your research and work. My own process is usually to outline manually, use AI to flesh it out, then edit and iterate — but the final steps and verification should always be human-led.***
+>
+> ***The most important part is to verify every one of your sources (as AI sometimes makes them up) and ensure that you are not using AI to copy and paste / plagiarize the work of others.***
+>
+> ***If your work reads as very obviously, comprehensively written by AI, I will factor that into grading and may follow up with you for an in-person interview to ask you more about your understanding of the assignment.***
+>
+> ***Remember, the point of the course is to learn — you won't get the same chance in the workplace.***
 
 **Out-of-Class Assignments — Outlining:**
 By default, students may use AI-generated outlines from ChatGPT, GPT-enabled Bing, or other approved software in preparation for writing a paper or essay. This can be a useful way to begin the writing process. Students should submit, as an appendix to any paper produced from an outline in this manner, a copy of their interaction with the AI tool.

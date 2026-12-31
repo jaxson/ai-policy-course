@@ -382,9 +382,9 @@ Attendance is expected. Regular absences will likely affect this grade.
 
 ### Late Penalty
 
-You have a **one-week window** on Assignments 1 & 2, although I'd recommend sending work in on time. You do not need to notify me that it will be late. Typically, assignments received more than a week after the deadline will be deducted a full letter grade (i.e., from an A to a B) per week.
+You have a **3-day window** on Assignments 1 & 2, although I'd recommend sending work in on time. You do not need to notify me that it will be late. Typically, assignments received more than 3 days after the deadline will be deducted a full letter grade (i.e., from an A to a B) per week.
 
-The final assignment (the policy proposal or AI agent) will have a **3-day window** after which a full letter grade will be deducted per day of delay.
+The final assignment (the policy proposal or AI agent) will also have a **3-day window** after which a full letter grade will be deducted per day of delay.
 
 The culminating oral presentation is an alternative to an exam and so must be delivered on time, or else face an immediate full letter grade deduction per day of delay.
 
@@ -424,9 +424,9 @@ Information about registering with Accessibility Services is available on the [w
 
 ### Missed Academic Work
 
-*If you have an illness, please take care of yourself and get some rest / go to the doctor / and make use of my one-week / three-day windows provided above for assignments. You do not need to notify me.*
+*If you have an illness, please take care of yourself and get some rest / go to the doctor / and make use of my 3-day window provided above for assignments. You do not need to notify me.*
 
-*For illnesses lasting beyond one week, please follow the official UofT Policy below.*
+*For illnesses lasting beyond 3 days, please follow the official UofT Policy below.*
 
 *If you have non-medical issues preventing you from completing work, feel free to email me or contact the Accessibility Services Offices below.*
 

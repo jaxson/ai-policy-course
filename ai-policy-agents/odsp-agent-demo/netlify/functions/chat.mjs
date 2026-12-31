@@ -85,8 +85,12 @@ export default async (req, context) => {
   const messages = cleanMessages(body?.messages);
   if (!messages) return json(400, { error: `Please write a question of up to ${MAX_MESSAGE} characters.` });
 
-  if (!process.env.ANTHROPIC_API_KEY) {
-    console.error("ANTHROPIC_API_KEY is not set");
+  // The demo has its own key, under its own name. Netlify can fill in
+  // ANTHROPIC_API_KEY by itself and charge Netlify credits, which would get
+  // around the spend limit on the demo's key.
+  const apiKey = process.env.DEMO_ANTHROPIC_KEY;
+  if (!apiKey) {
+    console.error("DEMO_ANTHROPIC_KEY is not set");
     return json(503, { error: "The demo isn't switched on yet." });
   }
 
@@ -112,7 +116,7 @@ export default async (req, context) => {
       }, 5000);
       let payload;
       try {
-        const client = new Anthropic({ maxRetries: 1, timeout: 40_000 });
+        const client = new Anthropic({ apiKey, baseURL: "https://api.anthropic.com", maxRetries: 1, timeout: 40_000 });
         const response = await client.messages.create({
           model: MODEL,
           max_tokens: MAX_REPLY_TOKENS,

@@ -32,7 +32,7 @@ Change them in `lib/limits.mjs` (and the number of questions shown in `public/ap
 
 Set these in Netlify, never in a file:
 
-- `ANTHROPIC_API_KEY`: the key. It stays on the server.
+- `DEMO_ANTHROPIC_KEY`: a Claude API key made for this demo, with a monthly spend limit. It stays on the server. The demo ignores `ANTHROPIC_API_KEY`, because Netlify can fill that one in by itself and charge it to the account's credits.
 - `DEMO_CLASS_CODE` (optional): when set, visitors need this code to ask anything.
 
 ## Files

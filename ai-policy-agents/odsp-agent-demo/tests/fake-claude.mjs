@@ -4,7 +4,7 @@ class APIError extends Error { constructor(m, status) { super(m); this.status = 
 export default class Anthropic {
   static APIError = APIError;
   static RateLimitError = class RateLimitError extends APIError {};
-  constructor(options) { this.options = options; }
+  constructor(options) { claude.options = options; }
   messages = {
     create: async (params) => {
       claude.calls.push(params);

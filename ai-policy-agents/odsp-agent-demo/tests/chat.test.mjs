@@ -15,7 +15,7 @@ console.error = (...a) => logged.push(a.join(" "));
 beforeEach(() => {
   claude.calls = []; claude.answer = null; claude.delay = 0;
   blobs.data.clear(); blobs.down = null; blobs.slow = 4; logged.length = 0;
-  process.env.ANTHROPIC_API_KEY = "stand-in-not-a-key";
+  process.env.DEMO_ANTHROPIC_KEY = "stand-in-not-a-key";
   delete process.env.DEMO_CLASS_CODE;
 });
 const post = async (body, { ip = "1.2.3.4", headers = {} } = {}) => {
@@ -29,6 +29,7 @@ const fill = (key, v) => blobs.data.set(key, { value: String(v), etag: '"x"' });
 test("a question gets a reply, with the right settings", async () => {
   const r = await post(q("What is the asset limit?"));
   assert.deepEqual([r.status, r.body.reply], [200, "Stand-in reply."]);
+  assert.equal(claude.options.apiKey, "stand-in-not-a-key"); assert.equal(claude.options.baseURL, "https://api.anthropic.com");
   const c = claude.calls[0];
   assert.equal(c.model, "claude-sonnet-5-5"); assert.equal(c.max_tokens, 1200);
   assert.deepEqual(c.system[0].cache_control, { type: "ephemeral" });
@@ -102,7 +103,8 @@ test("other websites can't use the chat, and other methods are refused", async (
   assert.equal((await handler(new Request(URL_, { method: "PUT", body: "x" }), {})).status, 405);
 });
 test("no key means a clear message, not a crash", async () => {
-  delete process.env.ANTHROPIC_API_KEY; assert.equal((await post(q("Hi"))).status, 503); assert.equal(total(), 0);
+  delete process.env.DEMO_ANTHROPIC_KEY; process.env.ANTHROPIC_API_KEY = "someone-elses";
+  assert.equal((await post(q("Hi"))).status, 503); assert.equal(total() + claude.calls.length, 0); delete process.env.ANTHROPIC_API_KEY;
 });
 test("refusals, cut-off replies and errors are handled", async () => {
   claude.answer = { stop_reason: "refusal", content: [] }; assert.match((await post(q("Hi"))).body.error, /different question/);
@@ -145,7 +147,7 @@ test("the public files hold no logo, key or photo", () => {
   const dir = new URL("../public/", import.meta.url); const files = fs.readdirSync(dir);
   assert.deepEqual(files.filter((f) => !/\.(html|css|js|txt)$/.test(f)), []);
   const all = files.map((f) => fs.readFileSync(new URL(f, dir), "utf8")).join("\n");
-  assert.equal(/sk-ant|ANTHROPIC_API_KEY|<img|logo\.jpg|Ontario Public Service|DEMO_CLASS_CODE/.test(all), false);
+  assert.equal(/sk-ant|ANTHROPIC_API_KEY|DEMO_ANTHROPIC_KEY|<img|logo\.jpg|Ontario Public Service|DEMO_CLASS_CODE/.test(all), false);
   const page = fs.readFileSync(new URL("index.html", dir), "utf8");
   for (const s of ["Not an Ontario government service", "not advice", "Drew Steckle", "noindex"]) assert.ok(page.includes(s), s);
 });

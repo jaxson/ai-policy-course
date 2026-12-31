@@ -4,7 +4,7 @@ import dns from "node:dns";
 import Anthropic from "@anthropic-ai/sdk";
 import { getStore } from "@netlify/blobs";
 import { SYSTEM_PROMPT } from "../../lib/system-prompt.mjs";
-import { LIMITS, claimMessage, forgetEarlierDays } from "../../lib/limits.mjs";
+import { LIMITS, claimMessage, costOf, forgetEarlierDays, settle } from "../../lib/limits.mjs";
 
 // API connections sometimes stalled on IPv6 from Netlify; prefer IPv4.
 dns.setDefaultResultOrder("ipv4first");
@@ -85,12 +85,9 @@ export default async (req, context) => {
   const messages = cleanMessages(body?.messages);
   if (!messages) return json(400, { error: `Please write a question of up to ${MAX_MESSAGE} characters.` });
 
-  // The demo has its own key, under its own name. Netlify can fill in
-  // ANTHROPIC_API_KEY by itself and charge Netlify credits, which would get
-  // around the spend limit on the demo's key.
-  const apiKey = process.env.DEMO_ANTHROPIC_KEY;
+  const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
-    console.error("DEMO_ANTHROPIC_KEY is not set");
+    console.error("ANTHROPIC_API_KEY is not set");
     return json(503, { error: "The demo isn't switched on yet." });
   }
 
@@ -102,7 +99,8 @@ export default async (req, context) => {
   } catch {
     return json(503, { error: WHY_NOT.store });
   }
-  const reason = await claimMessage(store, { ip, browserId });
+  const now = new Date(); // one time for both, so a message at midnight settles in its own month
+  const reason = await claimMessage(store, { ip, browserId, now });
   if (reason) return json(reason === "store" ? 503 : 429, { error: WHY_NOT[reason] });
   context?.waitUntil?.(forgetEarlierDays(store));
 
@@ -116,6 +114,8 @@ export default async (req, context) => {
       }, 5000);
       let payload;
       try {
+        // Always Claude's own address. Without a key, Netlify can fill in one of
+        // its own that charges Netlify credits. That key won't work here.
         const client = new Anthropic({ apiKey, baseURL: "https://api.anthropic.com", maxRetries: 1, timeout: 40_000 });
         const response = await client.messages.create({
           model: MODEL,
@@ -125,6 +125,7 @@ export default async (req, context) => {
           system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
           messages,
         });
+        await settle(store, costOf(response.usage), now);
         // Token counts only. What people write is never logged.
         console.log(JSON.stringify({
           stop: response.stop_reason,
@@ -141,6 +142,9 @@ export default async (req, context) => {
         }
       } catch (err) {
         console.error("chat error:", err?.status ?? "", err?.name ?? "");
+        // An error the API answered with costs nothing. After a timeout we
+        // can't tell, so the money stays set aside.
+        if (err?.status) await settle(store, 0, now);
         payload = {
           error: err instanceof Anthropic.RateLimitError
             ? "The service is busy. Please wait a minute and try again."

@@ -26,13 +26,13 @@ The students' policy summary is unchanged. Most of their instructions are too; s
 | Everyone, per day | 300 |
 | Everyone, per month | 1,500 |
 
-Change them in `lib/limits.mjs` (and the number of questions shown in `public/app.js`). Days run on Toronto time. If the counts can't be read, the demo stops instead of spending. These limits slow spending down. The spend limit on the API key is what caps it.
+Change them in `lib/limits.mjs` (and the number of questions shown in `public/app.js`). Days run on Toronto time. If the counts can't be read, the demo stops instead of spending. The demo also keeps its own spending under $20 USD a month, whichever key it uses (`MONTHLY_BUDGET_USD` in `lib/limits.mjs`): it sets money aside before each message, then records what the message cost.
 
 ## Settings
 
 Set these in Netlify, never in a file:
 
-- `DEMO_ANTHROPIC_KEY`: a Claude API key made for this demo, with a monthly spend limit. It stays on the server. The demo ignores `ANTHROPIC_API_KEY`, because Netlify can fill that one in by itself and charge it to the account's credits.
+- `ANTHROPIC_API_KEY`: a Claude API key. A Netlify team variable works. It stays on the server.
 - `DEMO_CLASS_CODE` (optional): when set, visitors need this code to ask anything.
 
 ## Files

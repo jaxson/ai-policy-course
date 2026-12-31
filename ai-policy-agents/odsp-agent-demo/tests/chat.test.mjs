@@ -5,7 +5,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { claude } from "./fake-claude.mjs";
 import { blobs, getStore } from "./fake-blobs.mjs";
 import handler, { cleanMessages } from "../netlify/functions/chat.mjs";
-import { LIMITS, claimMessage, forgetEarlierDays, torontoDay } from "../lib/limits.mjs";
+import { LIMITS, MONTHLY_BUDGET_USD, SET_ASIDE, claimMessage, costOf, forgetEarlierDays, torontoDay } from "../lib/limits.mjs";
 import { toHtml, officialLink } from "../public/markdown.js";
 
 const URL_ = "https://demo.example/api/chat";
@@ -15,7 +15,7 @@ console.error = (...a) => logged.push(a.join(" "));
 beforeEach(() => {
   claude.calls = []; claude.answer = null; claude.delay = 0;
   blobs.data.clear(); blobs.down = null; blobs.slow = 4; logged.length = 0;
-  process.env.DEMO_ANTHROPIC_KEY = "stand-in-not-a-key";
+  process.env.ANTHROPIC_API_KEY = "stand-in-not-a-key";
   delete process.env.DEMO_CLASS_CODE;
 });
 const post = async (body, { ip = "1.2.3.4", headers = {} } = {}) => {
@@ -24,6 +24,8 @@ const post = async (body, { ip = "1.2.3.4", headers = {} } = {}) => {
 };
 const q = (content, extra = {}) => ({ messages: [{ role: "user", content }], browserId: "b1", ...extra });
 const total = () => Number(blobs.data.get(`day/${torontoDay()}/total`)?.value ?? 0);
+const month = () => `month/${torontoDay().slice(0, 7)}`;
+const spent = () => Number(blobs.data.get(`${month()}/spend`)?.value ?? 0);
 const fill = (key, v) => blobs.data.set(key, { value: String(v), etag: '"x"' });
 
 test("a question gets a reply, with the right settings", async () => {
@@ -103,8 +105,7 @@ test("other websites can't use the chat, and other methods are refused", async (
   assert.equal((await handler(new Request(URL_, { method: "PUT", body: "x" }), {})).status, 405);
 });
 test("no key means a clear message, not a crash", async () => {
-  delete process.env.DEMO_ANTHROPIC_KEY; process.env.ANTHROPIC_API_KEY = "someone-elses";
-  assert.equal((await post(q("Hi"))).status, 503); assert.equal(total() + claude.calls.length, 0); delete process.env.ANTHROPIC_API_KEY;
+  delete process.env.ANTHROPIC_API_KEY; assert.equal((await post(q("Hi"))).status, 503); assert.equal(total() + claude.calls.length, 0);
 });
 test("refusals, cut-off replies and errors are handled", async () => {
   claude.answer = { stop_reason: "refusal", content: [] }; assert.match((await post(q("Hi"))).body.error, /different question/);
@@ -147,7 +148,32 @@ test("the public files hold no logo, key or photo", () => {
   const dir = new URL("../public/", import.meta.url); const files = fs.readdirSync(dir);
   assert.deepEqual(files.filter((f) => !/\.(html|css|js|txt)$/.test(f)), []);
   const all = files.map((f) => fs.readFileSync(new URL(f, dir), "utf8")).join("\n");
-  assert.equal(/sk-ant|ANTHROPIC_API_KEY|DEMO_ANTHROPIC_KEY|<img|logo\.jpg|Ontario Public Service|DEMO_CLASS_CODE/.test(all), false);
+  assert.equal(/sk-ant|ANTHROPIC_API_KEY|<img|logo\.jpg|Ontario Public Service|DEMO_CLASS_CODE/.test(all), false);
   const page = fs.readFileSync(new URL("index.html", dir), "utf8");
   for (const s of ["Not an Ontario government service", "not advice", "Drew Steckle", "noindex"]) assert.ok(page.includes(s), s);
+});
+
+test("spending is recorded at its real cost", async () => {
+  claude.answer = { stop_reason: "end_turn", content: [{ type: "text", text: "ok" }], usage: { input_tokens: 100, cache_creation_input_tokens: 14000, cache_read_input_tokens: 0, output_tokens: 300 } };
+  await post(q("Hi")); assert.equal(spent(), 200 + 35000 + 3000);
+  claude.answer = { ...claude.answer, usage: { input_tokens: 100, cache_read_input_tokens: 14000, output_tokens: 300 } };
+  await post(q("Hi")); assert.equal(spent(), 38200 + 200 + 1400 + 3000);
+});
+test("the monthly budget holds, even with 40 people at once", async () => {
+  const budget = MONTHLY_BUDGET_USD * 1e6; const usage = { cache_creation_input_tokens: 14000, input_tokens: 4000, output_tokens: 1200 };
+  claude.delay = 30; claude.answer = { stop_reason: "end_turn", content: [{ type: "text", text: "ok" }], usage };
+  assert.ok(costOf(usage) < SET_ASIDE / 2);
+  fill(`${month()}/spend`, budget - 5 * SET_ASIDE);
+  await Promise.all(Array.from({ length: 40 }, (_, i) => post(q("Hi", { browserId: `p${i}` }))));
+  assert.ok(claude.calls.length >= 5 && spent() <= budget, `${claude.calls.length} calls, ${spent()}`);
+  fill(`${month()}/spend`, budget - 10); const n = claude.calls.length;
+  assert.equal((await post(q("Hi"))).status, 429); assert.equal(claude.calls.length, n);
+});
+test("a failed message is refunded only when it surely cost nothing", async () => {
+  claude.answer = () => { throw new Anthropic.APIError("overloaded", 529); }; await post(q("Hi")); assert.equal(spent(), 0);
+  claude.answer = () => { throw new Error("timed out"); }; await post(q("Hi")); assert.equal(spent(), SET_ASIDE);
+});
+test("if the cost can't be saved afterwards, the larger amount stays", async () => {
+  claude.answer = () => { blobs.down = "write"; return null; };
+  assert.equal((await post(q("Hi"))).body.reply, "Stand-in reply."); assert.equal(spent(), SET_ASIDE);
 });

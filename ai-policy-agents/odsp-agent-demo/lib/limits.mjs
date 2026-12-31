@@ -14,6 +14,25 @@ export const LIMITS = {
   totalPerMonth: 1500,
 };
 
+// The most the demo may spend in a calendar month, in US dollars, whichever
+// API key it runs on. Money is counted in millionths of a dollar.
+export const MONTHLY_BUDGET_USD = 20;
+const BUDGET = MONTHLY_BUDGET_USD * 1_000_000;
+
+// Set aside before each message and corrected afterwards. More than one
+// message can cost, so the budget holds even when many arrive together.
+export const SET_ASIDE = 140_000; // $0.14
+
+// Claude Sonnet 5.5, in millionths of a dollar per token.
+// Update these if the model in chat.mjs changes.
+const PRICE = { input: 2, cacheWrite: 2.5, cacheRead: 0.1, output: 10 };
+
+export const costOf = (usage) => Math.ceil(
+  (usage?.input_tokens ?? 0) * PRICE.input +
+  (usage?.cache_creation_input_tokens ?? 0) * PRICE.cacheWrite +
+  (usage?.cache_read_input_tokens ?? 0) * PRICE.cacheRead +
+  (usage?.output_tokens ?? 0) * PRICE.output);
+
 const TRIES = 40;
 const DEADLINE_MS = 8000;
 
@@ -27,19 +46,19 @@ export function torontoDay(now = new Date()) {
   }).format(now);
 }
 
-// Adds one to a count unless it is already at its limit. True if it counted.
-async function claim(store, key, limit, deadline) {
+// Adds to a count unless that would pass its limit. True if it counted.
+async function claim(store, key, limit, deadline, amount = 1) {
   for (let i = 0; i < TRIES && Date.now() < deadline; i++) {
     const entry = await store.getWithMetadata(key, { consistency: "strong" });
     let result;
     if (entry === null) {
-      if (limit < 1) return false;
-      result = await store.set(key, "1", { onlyIfNew: true });
+      if (amount > limit) return false;
+      result = await store.set(key, String(Math.max(0, amount)), { onlyIfNew: true });
     } else {
       const used = Number(entry.data);
       if (!Number.isInteger(used) || used < 0 || !entry.etag) throw new StoreDown("bad count");
-      if (used >= limit) return false;
-      result = await store.set(key, String(used + 1), { onlyIfMatch: entry.etag });
+      if (used + amount > limit) return false;
+      result = await store.set(key, String(Math.max(0, used + amount)), { onlyIfMatch: entry.etag });
     }
     if (result?.modified === true) return true;
     await sleep(10 + Math.random() * 40 * Math.min(i + 1, 5));
@@ -61,6 +80,18 @@ async function daySalt(store, day) {
   return other;
 }
 
+const spendKey = (month) => `month/${month}/spend`;
+
+// Replaces the money set aside with what the message really cost. If this
+// can't be saved, the larger amount stays, so the demo stops early, not late.
+export async function settle(store, cost, now) {
+  try {
+    await claim(store, spendKey(torontoDay(now).slice(0, 7)), Infinity, Date.now() + DEADLINE_MS, cost - SET_ASIDE);
+  } catch (err) {
+    console.error("cost not settled:", err?.message ?? "");
+  }
+}
+
 // Returns null when the message may go ahead, or the reason it may not.
 export async function claimMessage(store, { ip, browserId, now = new Date(), limits = LIMITS }) {
   const deadline = Date.now() + DEADLINE_MS;
@@ -79,6 +110,7 @@ export async function claimMessage(store, { ip, browserId, now = new Date(), lim
     for (const [name, key, limit] of steps) {
       if (!(await claim(store, key, limit, deadline))) return name;
     }
+    if (!(await claim(store, spendKey(month), BUDGET, deadline, SET_ASIDE))) return "month";
     return null;
   } catch (err) {
     console.error("limits unavailable:", err?.message ?? "");

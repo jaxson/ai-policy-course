@@ -1,0 +1,15 @@
+{
+  "name": "odsp-policy-agent-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ODSP Policy Agent: a student class project, set up so a class can try it",
+  "scripts": {
+    "build-prompt": "node lib/build-prompt.mjs",
+    "test": "node --import ./tests/stand-ins.mjs --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.129.0",
+    "@netlify/blobs": "^11.1.15"
+  }
+}

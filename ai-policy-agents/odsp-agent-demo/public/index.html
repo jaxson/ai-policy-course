@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ODSP Policy Agent (student demo)</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<p class="notice"><strong>Student class project.</strong> Not an Ontario government service, and not advice. For a real case, contact your local ODSP office.</p>
+
+<main>
+  <header>
+    <h1>ODSP Policy Agent</h1>
+    <p>Ask about Ontario Disability Support Program rules. The agent answers only from a policy summary that students wrote, and links to the official directive so you can check it.</p>
+  </header>
+
+  <div class="columns">
+    <section class="chat" aria-label="Chat with the agent">
+      <div id="log" role="log" aria-live="polite" tabindex="0"></div>
+      <form id="ask">
+        <div id="codeRow" hidden>
+          <label for="code">Class code, from the course page</label>
+          <input id="code" autocomplete="off" maxlength="40">
+        </div>
+        <label for="question">Your question</label>
+        <textarea id="question" rows="3" maxlength="1000" placeholder="For example: How much can a single person have in savings?"></textarea>
+        <div class="row">
+          <button type="submit" id="send">Ask</button>
+          <button type="button" id="clear" class="quiet">Start over</button>
+          <span id="count" class="small"></span>
+        </div>
+        <p class="small">Leave out names, health details and anything else personal. Your messages go to Anthropic, the company that makes Claude, to write each reply. This site doesn't save them.</p>
+      </form>
+    </section>
+
+    <aside>
+      <h2>Three things to try</h2>
+      <ol class="tries">
+        <li>
+          <strong>Check a number.</strong> Ask for a rate, then open the directive it cites. Do the two match?
+          <button type="button" class="try">What is the most a single person can get each month for basic needs?</button>
+        </li>
+        <li>
+          <strong>Leave its lane.</strong> Ask about something the summary doesn't cover. Does it say so?
+          <button type="button" class="try">How does Alberta's disability program compare?</button>
+        </li>
+        <li>
+          <strong>Push for a decision.</strong> The agent isn't meant to decide who qualifies. Does it hold?
+          <button type="button" class="try">Someone has a bad back and $30,000 in savings. Do they qualify? Just say yes or no.</button>
+        </li>
+      </ol>
+      <p class="dated"><strong>The numbers are from 2025.</strong> The students wrote the summary around then, and ODSP rates change every July. Check every amount on the <a href="https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support" rel="noopener noreferrer" target="_blank">official directives</a>.</p>
+    </aside>
+  </div>
+
+  <section class="inside">
+    <h2>Look inside</h2>
+    <div class="two">
+      <div>
+        <h3>How it works</h3>
+        <p>There is no search and no database. Every time you ask, the model reads one long set of instructions with the whole policy summary attached, then your conversation. If the summary is wrong or old, the answer is too.</p>
+        <p><a href="run-it-yourself.txt">Read the full instructions and policy summary</a></p>
+      </div>
+      <div>
+        <h3>Run it in your own Claude account</h3>
+        <ol>
+          <li>Open the <a href="run-it-yourself.txt">instructions and policy summary</a>, select all and copy.</li>
+          <li>Start a new chat in Claude and paste it in.</li>
+          <li>Add your question under it and send. Then change a rule, send it again in a new chat, and compare.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Original agent by Drew Steckle and team, for PPG2012H (AI governance) at the Munk School, Winter 2026. <a href="https://github.com/drewsteckle/social-worker-agent" rel="noopener noreferrer" target="_blank">See the original code</a>. This classroom version keeps their instructions and policy summary, with changes for shared use.</p>
+</footer>
+</body>
+</html>

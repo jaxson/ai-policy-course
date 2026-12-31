@@ -29,9 +29,11 @@ There is no GitHub MCP connected. Draft the markdown here; Jaxson commits and pu
 - `instructions/student-research-custom-instructions.md` is the AI-tool guidance handed
   to students.
 - `ai-policy-agents/` holds worked examples, each in its own folder with a README:
-  - `odsp-agent/` is the only runnable one. Flask app (`app.py`) plus `agent.py`, with
+  - `odsp-agent/` is the students' original. Flask app (`app.py`) plus `agent.py`, with
     `static/` and `templates/`. Install with `pip install -r requirements.txt`, run
     `python app.py`. Its system prompt is the ODSP policy directives text file beside it.
+  - `odsp-agent-demo/` is the classroom version of the same agent: a static page plus a
+    Netlify function, with usage limits. Tests run with `npm test`, no key needed.
   - `policy-brief-example/` is a Claude skill (`SKILL.md`) plus a sample output.
   - `ontario-bills-tracker/` is a README-only description.
 

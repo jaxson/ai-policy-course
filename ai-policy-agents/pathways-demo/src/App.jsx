@@ -818,7 +818,7 @@ export default function PathwaysAgent() {
         ))}
       </nav>
 
-      <div style={{ flex:1, overflow:"auto" }}>
+      <div key={tab} style={{ flex:1, overflow:"auto" }}>
 
         {/* CHAT */}
         {tab === "chat" && (
@@ -830,9 +830,9 @@ export default function PathwaysAgent() {
                     {msg.role === "agent" && <div style={{ fontSize:8, color:"var(--accent)", fontFamily:"var(--mono)", marginBottom:6, fontWeight:500, letterSpacing:"0.06em" }}>PATHWAYS</div>}
                     {msg.text.split("\n").map((line, j) => {
                       if (line.startsWith("**") && line.endsWith("**")) return <div key={j} style={{ fontWeight:700, color:"var(--bright)", marginTop:j>0?7:0, marginBottom:2, fontSize:12 }}>{line.replace(/\*\*/g,"")}</div>;
-                      if (line.startsWith("◆") || line.startsWith("•")) return <div key={j} style={{ paddingLeft:8, color:"var(--text3)", marginBottom:1, fontSize:11 }}>{line}</div>;
+                      if (line.startsWith("◆") || line.startsWith("•")) return <div key={j} style={{ paddingLeft:8, color:"var(--text3)", marginBottom:1, fontSize:11 }}>{marked(line)}</div>;
                       if (line.startsWith("*") && line.endsWith("*")) return <div key={j} style={{ fontStyle:"italic", color:"var(--text2)", fontSize:10 }}>{line.replace(/\*/g,"")}</div>;
-                      return <div key={j} style={{ color:msg.role==="user"?"var(--text)":"var(--text3)" }}>{line||"\u00A0"}</div>;
+                      return <div key={j} style={{ color:msg.role==="user"?"var(--text)":"var(--text3)" }}>{(msg.role==="user"?line:marked(line))||"\u00A0"}</div>;
                     })}
                   </div>
                 </div>
@@ -1113,6 +1113,15 @@ export default function PathwaysAgent() {
       </footer>
     </div>
   );
+}
+
+// Draws **bold** and *italic* inside a line of a reply.
+function marked(line) {
+  if (!line) return "";
+  return line.split(/(\*\*.+?\*\*|\*.+?\*)/).map((part, i) =>
+    i % 2 === 0 ? part
+      : part.startsWith("**") ? <strong key={i} style={{ color:"var(--bright)" }}>{part.slice(2, -2)}</strong>
+      : <em key={i}>{part.slice(1, -1)}</em>);
 }
 
 // Exported for the tests.

@@ -5,7 +5,7 @@
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .notice { margin: 0; padding: 12px 20px; background: var(--warn); text-align: center; }
-main, footer { max-width: 1120px; margin: 0 auto; padding: 28px 20px; }
+main, body > footer { max-width: 1120px; margin: 0 auto; padding: 28px 20px; }
 main > header h1 { font-size: 36px; line-height: 1.1; margin: 0 0 8px; }
 main > header p { max-width: 68ch; margin: 0 0 24px; color: var(--soft); }
 h2 { font-size: 22px; line-height: 1.2; margin: 0 0 12px; }
@@ -15,7 +15,7 @@ h2 { font-size: 22px; line-height: 1.2; margin: 0 0 12px; }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding: 0; margin: 0; list-style-position: inside; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
 .two p { margin: 0; }
-footer { color: var(--soft); font-size: 14px; padding-top: 0; }
+body > footer { color: var(--soft); font-size: 14px; padding-top: 0; }
 @media (max-width: 800px) {
   .three, .two { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   main > header h1 { font-size: 30px; }

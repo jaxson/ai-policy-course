@@ -34,6 +34,8 @@ There is no GitHub MCP connected. Draft the markdown here; Jaxson commits and pu
     `python app.py`. Its system prompt is the ODSP policy directives text file beside it.
   - `odsp-agent-demo/` is the classroom version of the same agent: a static page plus a
     Netlify function, with usage limits. Tests run with `npm test`, no key needed.
+  - `pathways-demo/` is a student tool that runs in the browser with no AI model. After a
+    change in `src/`, run `npm install` and `npm run build`, and commit `public/app.js`.
   - `policy-brief-example/` is a Claude skill (`SKILL.md`) plus a sample output.
   - `ontario-bills-tracker/` is a README-only description.
 

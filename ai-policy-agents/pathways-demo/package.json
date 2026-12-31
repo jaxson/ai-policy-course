@@ -1,0 +1,13 @@
+{
+  "name": "pathways-class-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --target=es2020 --jsx=automatic --jsx-import-source=preact --alias:react=preact/compat --outfile=public/app.js",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "preact": "^11.3.0"
+  }
+}

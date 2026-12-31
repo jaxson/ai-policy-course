@@ -232,7 +232,7 @@ Use this time to submit any late assignments, catch up on readings, prioritize w
 *On AI and economics:*
 - [Should we worry about AI's circular deals?](https://www.noahpinion.blog/p/should-we-worry-about-ais-circular)
 - [The task is not the job](https://www.siliconcontinent.com/p/why-desk-jobs-survive-and-amodei) (Luis Garicano, 2026, free essay)
-- [*Messy Jobs: The Work That AI Cannot Reach*](https://messyjobs.ai/) (Luis Garicano, Jin Li and Yanhui Wu, Upriver Press, 2026). The preface is free on the book's site.
+- [*Messy Jobs: The Work That AI Cannot Reach*](https://messyjobs.ai/) (Luis Garicano, Jin Li and Yanhui Wu, Upriver Press, 2026).
 
 ---
 
@@ -298,7 +298,7 @@ Copies should be available at the UofT Library and/or the UofT Bookstore.
 |------|-----------|:---:|:---:|
 | [*Co-Existence: The Next Phase of AI*](https://co-existence.ai/) (Ethan Mollick, 2026) | Not yet available | [UofT Library](https://librarysearch.library.utoronto.ca/nde/search?query=co-existence%20mollick&tab=Everything&search_scope=UTL_AND_CI&searchInFulltext=false&vid=01UTORONTO_INST:UTORONTO_NDE&lang=en) | [Amazon.ca](https://www.amazon.ca/s?k=9798217181391) |
 | *Co-Intelligence* (Ethan Mollick, 2024) | [Shortform](https://www.shortform.com/summary/co-intelligence-summary-ethan-mollick) / [Blinkist](https://www.blinkist.com/en/books/co-intelligence-en) | [UofT Library](https://librarysearch.library.utoronto.ca/nde/search?query=co-intelligence&tab=Everything&search_scope=UTL_AND_CI&searchInFulltext=false&vid=01UTORONTO_INST:UTORONTO_NDE&lang=en) | [Amazon.ca](https://www.amazon.ca/Co-Intelligence-Living-Working-Ethan-Mollick/dp/059371671X) |
-| [*Messy Jobs*](https://messyjobs.ai/) (Garicano, Li, Wu, 2026) | [Free preface](https://messyjobs.ai/) | [UofT Library](https://librarysearch.library.utoronto.ca/nde/search?query=messy%20jobs%20garicano&tab=Everything&search_scope=UTL_AND_CI&searchInFulltext=false&vid=01UTORONTO_INST:UTORONTO_NDE&lang=en) | [Amazon.ca](https://www.amazon.ca/Messy-Jobs-Work-Cannot-Reach/dp/B0H4495X34) |
+| [*Messy Jobs*](https://messyjobs.ai/) (Garicano, Li, Wu, 2026) | Not yet available | Not in the catalogue yet | [Amazon.ca](https://www.amazon.ca/Messy-Jobs-Work-Cannot-Reach/dp/B0H4495X34) |
 | *The Alignment Problem* (Brian Christian, 2020) | [Shortform](https://www.shortform.com/summary/the-alignment-problem-summary-brian-christian) / [Blinkist](https://www.blinkist.com/en/books/the-alignment-problem-en) | [UofT Library](https://librarysearch.library.utoronto.ca/nde/search?query=the%20alignment%20problem&tab=Everything&search_scope=UTL_AND_CI&searchInFulltext=false&vid=01UTORONTO_INST:UTORONTO_NDE&lang=en) | [Amazon.ca](https://www.amazon.ca/Alignment-Problem-Machine-Learning-Values/dp/0393868338) |
 | *Empire of AI* (Karen Hao, 2025) | [Blinkist](https://www.blinkist.com/en/books/empire-of-ai-en) | [UofT Library](https://librarysearch.library.utoronto.ca/nde/search?query=empire%20of%20ai&tab=Everything&search_scope=UTL_AND_CI&searchInFulltext=false&vid=01UTORONTO_INST:UTORONTO_NDE&lang=en) | [Amazon.ca](https://www.amazon.ca/Empire-AI-Dreams-Nightmares-Altmans/dp/0593657500) |
 | *Power and Prediction* (Agrawal, Gans, Goldfarb, 2022) | [Shortform](https://www.shortform.com/summary/power-and-prediction-summary-ajay-agrawal-joshua-gans-and-avi-goldfarb) / [Blinkist](https://www.blinkist.com/en/books/power-and-prediction-en) | [UofT Library](https://librarysearch.library.utoronto.ca/nde/search?query=power%20and%20prediction&tab=Everything&search_scope=UTL_AND_CI&searchInFulltext=false&vid=01UTORONTO_INST:UTORONTO_NDE&lang=en) | [Amazon.ca](https://www.amazon.ca/Power-Prediction-Disruptive-Artificial-Intelligence/dp/1647824192) |
@@ -430,9 +430,9 @@ Information about registering with Accessibility Services is available on the [w
 
 *If you have non-medical issues preventing you from completing work, feel free to email me or contact the Accessibility Services Offices below.*
 
-Students who miss academic work because of an illness may be required to submit a [Verification of Illness or Injury (VOI) Form](https://registrar.utoronto.ca/policies-and-guidelines/verification-of-illness-or-injury/). A copy of the form must be sent to the instructor and the MPP Program Officer (p.jory@utoronto.ca).
+Students who miss academic work because of an illness may be required to submit a [Verification of Illness or Injury (VOI) Form](https://www.registrar.utoronto.ca/records-academics/verification-of-illness-or-injury/). A copy of the form must be sent to the instructor and the MPP Program Officer (p.jory@utoronto.ca).
 
-Students seeking academic consideration due to chronic (ongoing) health issues, or a disability should contact the [Accessibility Services Office](https://studentlife.utoronto.ca/department/accessibility-services/). Religious observances will be accommodated according to the [Policy on Scheduling of Classes and Examinations and Other Accommodations for Religious Observances](https://www.viceprovoststudents.utoronto.ca/policies-guidelines/accommodation-religious/). Support can be provided by the divisional registrar's office if students are unsure of what resources are available.
+Students seeking academic consideration due to chronic (ongoing) health issues, or a disability should contact the [Accessibility Services Office](https://studentlife.utoronto.ca/department/accessibility-services/). Religious observances will be accommodated according to the [Policy on Scheduling of Classes and Examinations and Other Accommodations for Religious Observances](https://www.viceprovoststudents.utoronto.ca/student-resources/rights-responsibilities/accommodation-religious/). Support can be provided by the divisional registrar's office if students are unsure of what resources are available.
 
 > **Note:** Students are expected to request accommodations in advance of assignments or tests. Failure to do so may result in a late penalty being applied.
 
@@ -447,16 +447,14 @@ The University of Toronto's [Student Mental Health Resource Guide](https://menta
   - Text: GOOD2TALK to 686868
   - Free, confidential helpline with professional counselling, information, and referrals for mental health, addictions, and well-being. Available 24/7/365.
 
-- **My Student Support Program (MySSP)** — [Learn more](https://studentlife.utoronto.ca/service/myssp/)
+- **U of T TELUS Health Student Support (formerly My SSP)** — [Learn more](https://www.studentlife.utoronto.ca/task/support-when-you-feel-distressed/)
   - Call (North America): 1-844-451-9700
-  - Call (Outside North America): 001-416-380-6575
+  - Call (Outside North America): 001-416-380-6578
 
-- **U of T Employee & Family Assistance Program (EFAP)** — [Learn more](https://hrandequity.utoronto.ca/employees/efap/)
-  - Toll-free: 1-800-663-1142
-  - TTY: 1-866-398-9505
-  - Collect: 604-689-1717
+- **U of T Employee & Family Assistance Program (EFAP)** — [Learn more](https://people.utoronto.ca/employees/efap/)
+  - Toll-free: 1-855-597-2110
 
-For more resources, see: [Feeling Distressed? (PDF guide)](https://studentlife.utoronto.ca/wp-content/uploads/feeling-distressed-2019.pdf)
+For more resources, see: [Support when you feel distressed](https://www.studentlife.utoronto.ca/task/support-when-you-feel-distressed/)
 
 **Are you in immediate danger?**
 
@@ -471,7 +469,7 @@ Campus Community Police are available 24/7/365 and can direct your call to the r
 
 ### Code of Behaviour on Academic Matters
 
-Please read the University's [Code of Behaviour on Academic Matters](https://governingcouncil.utoronto.ca/secretariat/policies/code-behaviour-academic-matters-july-1-2019). It applies to all your academic activities and courses. The Code prohibits all forms of academic dishonesty including, but not limited to, cheating, plagiarism, and the use of unauthorized aids. Violating the Code may lead to penalties up to and including suspension or expulsion from the University. You are expected to know the Code and inform yourself of acceptable academic practices — ignorance of the Code or acceptable academic practices is not a valid defence if you are accused of a violation.
+Please read the University's [Code of Behaviour on Academic Matters](https://governingcouncil.utoronto.ca/secretariat/policies/code-behaviour-academic-matters-0). It applies to all your academic activities and courses. The Code prohibits all forms of academic dishonesty including, but not limited to, cheating, plagiarism, and the use of unauthorized aids. Violating the Code may lead to penalties up to and including suspension or expulsion from the University. You are expected to know the Code and inform yourself of acceptable academic practices — ignorance of the Code or acceptable academic practices is not a valid defence if you are accused of a violation.
 
 ### Academic Integrity
 
@@ -486,7 +484,7 @@ You are expected to treat teamwork the same way as you would in any professional
 - Contributing substantially and proportionally to each project
 - Committing to a standard of work and level of participation agreed upon by the group
 - Ensuring familiarity with the entire content of a group deliverable so that you can sign off on it with your name in its entirety as original work
-- Accepting and acknowledging that assignments that are found to be plagiarized in any way will be subject to sanctions for all group members under the University's [Code of Behaviour on Academic Matters](https://governingcouncil.utoronto.ca/secretariat/policies/code-behaviour-academic-matters-july-1-2019)
+- Accepting and acknowledging that assignments that are found to be plagiarized in any way will be subject to sanctions for all group members under the University's [Code of Behaviour on Academic Matters](https://governingcouncil.utoronto.ca/secretariat/policies/code-behaviour-academic-matters-0)
 - Ensuring that all team members voice their opinions, thoughts, and concerns openly and in an inclusive and considerate environment
 - Taking personal responsibility for voicing your own thoughts to enhance and contribute to team learning
 
@@ -496,7 +494,7 @@ If you encounter difficulties with any group member that cannot be resolved with
 
 Like any professional organization, the Munk School expects all of its members to behave responsibly and with courtesy and respect for others when using technology. The Munk School is committed to equity, human rights, and respect for diversity. All members of the learning environment in this course should strive to create an atmosphere of mutual respect where all members of our community can express themselves, engage with each other, and respect one another's differences.
 
-Please read the University's [Student Code of Conduct](https://governingcouncil.utoronto.ca/secretariat/policies/code-student-conduct-december-13-2019) and policy on the [Appropriate Use of Information and Communication Technology](https://www.provost.utoronto.ca/planning-policy/information-communication-technology-appropriate-use/).
+Please read the University's [Student Code of Conduct](https://governingcouncil.utoronto.ca/secretariat/policies/code-student-conduct) and policy on the [Appropriate Use of Information and Communication Technology](https://www.provost.utoronto.ca/planning-policy/information-communication-technology-appropriate-use/).
 
 ### Generative AI Policy
 

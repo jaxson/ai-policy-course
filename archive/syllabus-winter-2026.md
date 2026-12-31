@@ -404,16 +404,14 @@ The University of Toronto's [Student Mental Health Resource Guide](https://menta
   - Text: GOOD2TALK to 686868
   - Free, confidential helpline with professional counselling, information, and referrals for mental health, addictions, and well-being. Available 24/7/365.
 
-- **My Student Support Program (MySSP)** — [Learn more](https://studentlife.utoronto.ca/service/myssp/)
+- **U of T TELUS Health Student Support (formerly My SSP)** — [Learn more](https://www.studentlife.utoronto.ca/task/support-when-you-feel-distressed/)
   - Call (North America): 1-844-451-9700
-  - Call (Outside North America): 001-416-380-6575
+  - Call (Outside North America): 001-416-380-6578
 
-- **U of T Employee & Family Assistance Program (EFAP)** — [Learn more](https://hrandequity.utoronto.ca/employees/efap/)
-  - Toll-free: 1-800-663-1142
-  - TTY: 1-866-398-9505
-  - Collect: 604-689-1717
+- **U of T Employee & Family Assistance Program (EFAP)** — [Learn more](https://people.utoronto.ca/employees/efap/)
+  - Toll-free: 1-855-597-2110
 
-For more resources, see: [Feeling Distressed? (PDF guide)](https://studentlife.utoronto.ca/wp-content/uploads/feeling-distressed-2019.pdf)
+For more resources, see: [Support when you feel distressed](https://www.studentlife.utoronto.ca/task/support-when-you-feel-distressed/)
 
 **Are you in immediate danger?**
 

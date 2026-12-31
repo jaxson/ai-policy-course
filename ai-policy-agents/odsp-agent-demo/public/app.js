@@ -32,7 +32,7 @@ function show(kind, text) {
 
 function welcome() {
   log.replaceChildren();
-  show("agent", "Hello. I answer questions about ODSP income support policy, from a summary written by students in 2025. I can't decide whether someone qualifies.\n\nWhat would you like to know?");
+  show("agent", "Hello. I answer questions about ODSP income support policy, from a summary students wrote using 2025 rates. I can't decide whether someone qualifies.\n\nWhat would you like to know?");
 }
 
 function setBusy(on) {

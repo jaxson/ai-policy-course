@@ -1,5 +1,7 @@
 # ODSP Policy Agent (student demo)
 
+**Try it:** https://odsp-student-demo.netlify.app
+
 A hosted version of a student class project, set up so a class can try it. It answers questions about Ontario Disability Support Program (ODSP) income support policy from a summary the students wrote.
 
 This is not an Ontario government service, and it does not give advice.
